@@ -6,6 +6,7 @@ import ch.thoenluk.ut.UtStrings;
 import java.util.function.Function;
 
 public enum InputParser {
+    AS_IS(t -> t),
     EMPTY_LINE_SEPARATED_STRINGS(UtStrings::splitStringWithEmptyLines),
     COMMA_SEPARATED_STRINGS(UtStrings::splitCommaSeparatedString),
     MULTILINE_STRING(UtStrings::splitMultilineString),
@@ -27,6 +28,7 @@ public enum InputParser {
     }
 
     public <T> T parse(final String inputString) {
+        //noinspection unchecked
         return (T) parsingFunction.apply(inputString);
     }
 }
