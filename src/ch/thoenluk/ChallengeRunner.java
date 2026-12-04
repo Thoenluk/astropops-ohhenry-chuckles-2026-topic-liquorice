@@ -177,7 +177,8 @@ public class ChallengeRunner {
         final File[] actualInputFiles = challengeFolder.listFiles((_, name) -> name.equals("input.txt"));
 
         if (actualInputFiles == null) throw new AssertionError();
-        if (actualInputFiles.length != 1) throw new AssertionError();
+        if (actualInputFiles.length != 1) throw new AssertionError("Did not find file input.txt in the" +
+                "ChristmasSaver's package!");
 
         return UtStrings.readFile(actualInputFiles[0]);
     }
