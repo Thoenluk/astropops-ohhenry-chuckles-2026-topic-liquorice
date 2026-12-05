@@ -7,6 +7,7 @@ import java.util.stream.Stream;
 
 public class UtMath {
     private static final double LOG_10_BASE_SWAP = 1D / Math.log(10);
+    private static final double LOG_8_BASE_SWAP = 1D / Math.log(8);
 
     public static int overflowSafeSum(final int... summands) {
         int result = 0;
@@ -104,8 +105,17 @@ public class UtMath {
         // That's why I'm an engineer and not a mathematician, tee hee.
     }
 
+    public static int orderOfMagnitudeOctal(final long number) {
+        return (int) Math.floor(Math.log(number + 1) * LOG_8_BASE_SWAP);
+        // So horrible and indefensible, I did it again :3
+    }
+
     public static int numberOfDigits(final long number) {
         return orderOfMagnitude(number) + 1;
+    }
+
+    public static int numberOfDigitsOctal(final long number) {
+        return orderOfMagnitudeOctal(number) + 1;
     }
 
     public static boolean isDivisibleBy(final long dividend, final long divisor) {

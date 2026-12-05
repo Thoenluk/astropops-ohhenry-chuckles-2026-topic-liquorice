@@ -13,6 +13,7 @@ public enum InputParser {
     STREAMED_LINES(UtStrings::streamInputAsLines),
     COMMA_SEPARATED_INT_STREAM(UtParsing::commaSeparatedStringToIntStream),
     COMMA_SEPARATED_LONG_LIST(UtParsing::commaSeparatedStringToLongList),
+    WHITESPACE_SEPARATED_STRINGS(UtStrings::splitWhitespaceSeparatedStrings),
     WHITESPACE_SEPARATED_INTEGER_LIST(UtParsing::whitespaceSeparatedStringToIntegerList),
     WHITESPACE_SEPARATED_LONG_LIST(UtParsing::whitespaceSeparatedStringToLongList),
     MULTILINE_POSITION_LIST(UtParsing::multilineStringToPositionList),

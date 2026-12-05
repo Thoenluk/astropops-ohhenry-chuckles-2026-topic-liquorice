@@ -42,6 +42,10 @@ public class UtStrings {
         return multiline.replaceAll(NEWLINE_REGEX, "\n").split("\n");
     }
 
+    public static String[] splitWhitespaceSeparatedStrings(final String separated) {
+        return separated.split(WHITE_SPACE_REGEX);
+    }
+
     public static Stream<String> streamInputAsLines(final String input) {
         return input.lines();
     }
