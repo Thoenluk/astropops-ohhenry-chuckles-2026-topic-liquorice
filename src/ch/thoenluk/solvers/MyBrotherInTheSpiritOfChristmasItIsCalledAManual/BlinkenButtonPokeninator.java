@@ -111,6 +111,11 @@ public class BlinkenButtonPokeninator implements ChristmasSaver<String[]> {
             return result;
         }
 
+        // I timed it. This is insignificantly faster if at all. Deserves points for being not insane, though.
+        private static long octByString(final long startingValue) {
+            return UtParsing.cachedParseLong(Long.toOctalString(startingValue));
+        }
+
         private static long bksp(final long startingValue) {
             return startingValue / 10;
         }

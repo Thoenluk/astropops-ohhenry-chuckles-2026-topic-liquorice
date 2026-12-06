@@ -162,11 +162,12 @@ public record Position(int y, int x) {
         return other.offsetBy(getOffsetTo(other));
     }
 
-    public Position turnRight() {
-        if (!TURN_RIGHT.containsKey(this)) {
-            throw new AssertionError("Idiot has to bother re-implementing proper turning :<");
-        }
-        return TURN_RIGHT.get(this);
+    public Position flipAlongYAxis(final int maximumWidth) {
+        return new Position(y(), maximumWidth - x());
+    }
+
+    public Position turnRight(final int maximumWidth) {
+        return new Position(x(), maximumWidth - y());
     }
 
     public Position turnLeft() {
