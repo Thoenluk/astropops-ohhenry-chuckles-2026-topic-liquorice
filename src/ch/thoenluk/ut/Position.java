@@ -113,6 +113,17 @@ public record Position(int y, int x) {
         return new Position(this.y() + offset.y() * distance, this.x() + offset.x() * distance);
     }
 
+    public Position goHalfwayTo(final Position other) {
+        final int yDistance = other.y() - y();
+        final int xDistance = other.x() - x();
+
+        if (UtMath.isOdd(yDistance) || UtMath.isOdd(xDistance)) {
+            throw new IllegalArgumentException(String.format("Going from %s to %s would land on a non-integer coordinate!", this, other));
+        }
+
+        return offsetBy(yDistance / 2, xDistance / 2);
+    }
+
     public int compareAsCoordinates(final Position other) {
         if (y() != other.y()) {
             return y() - other.y();
